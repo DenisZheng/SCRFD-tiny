@@ -63,9 +63,27 @@ python3 tools/widerface_evaluation/evaluation.py \
   -g tools/widerface_evaluation/ground_truth
 ```
 
+### 固定尺寸统一口径（可选）
+
+历史命令默认使用 `historical`：在输入坐标执行 NMS `0.45`，再用历史比例和补边量反算。要与独立导出的其他模型对比，可改用以下模式，不影响历史命令：
+
+```bash
+python3 tools/export_wider_preds.py \
+  --ckpt /runs/ft320-20261015/best.pt \
+  --images-root /data/widerface/val/images \
+  --out /runs/wider320-fixed/scrfd \
+  --input-size 320 --protocol fixed-letterbox --no-upscale \
+  --conf-threshold 0.02 --nms-threshold 0.4
+```
+
+这套协议使用固定 `320×320` 居中补边和真实取整后的横纵比例；按 `score > 0.02` 筛分，将框反算、裁到原图后再做 NMS `0.4`。输入仍是未归一化的 float32 RGB，补黑边。日志报告实际放大张数 `upscaled` 和如果允许放大时的张数 `would_upscale`。输出目录应为空，避免混入旧预测。
+
+各模型各自加载权重并导出，只比较 WIDER TXT。正式对照前核对两份目录是同一批 3,226 张图，使用相同几何、阈值和同一评估器及 `.mat`。新口径结果不要与旧 NMS 下的历史 AP 混用。历史 `.pt` 含序列化模型，只加载来源和摘要已核对的本仓库权重。
+
 ## 自测
 
 ```bash
+python3 -m unittest discover -s tests -v
 python3 tools/widerface_evaluation/tests/test_bbox_overlaps.py
 ```
 
