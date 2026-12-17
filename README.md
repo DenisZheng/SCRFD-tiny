@@ -36,7 +36,7 @@ See [scale-aligned comparison and limitations](docs/evaluation/与ESP-DL-MSRMNP�
 
 ## Training with Docker
 
-The maintained workflow uses [Dockerfile.scrfd-tiny](Dockerfile.scrfd-tiny) and the [Docker training manual](SCRFD-tiny-Docker%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B.md) (Chinese). It covers:
+The maintained workflow uses [Dockerfile.scrfd-tiny](Dockerfile.scrfd-tiny) and the [Docker training manual](SCRFD-tiny-Docker训练流程.md) (Chinese). It covers:
 
 1. Building and validating the PyTorch 2.5.1 / CUDA 12.4 image.
 2. Preparing RetinaFace five-point annotations and WIDER Face images.
@@ -62,7 +62,7 @@ python3 main.py --export \
   --input-size 320
 ~~~
 
-For the full dataset conversion, evaluation and ESP-PPQ steps, follow the [Docker manual](SCRFD-tiny-Docker%E8%AE%AD%E7%BB%83流程.md). Do not use the default weights output directory for new runs if you need to preserve the bundled baseline.
+For the full dataset conversion, evaluation and ESP-PPQ steps, follow the [Docker manual](SCRFD-tiny-Docker训练流程.md). Do not use the default weights output directory for new runs if you need to preserve the bundled baseline.
 
 ## Dataset
 
