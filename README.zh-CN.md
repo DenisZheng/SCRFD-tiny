@@ -36,7 +36,7 @@ ESP-DL 公布的 mAP50–95 **0.367** 来自未公开的自定义验证集，模
 
 ## Docker 训练
 
-当前维护的训练流程使用 [Dockerfile.scrfd-tiny](Dockerfile.scrfd-tiny) 和 [Docker 训练手册](SCRFD-tiny-Docker%E8%AE%AD%E7%BB%83流程.md)。手册涵盖：
+当前维护的训练流程使用 [Dockerfile.scrfd-tiny](Dockerfile.scrfd-tiny) 和 [Docker 训练手册](SCRFD-tiny-Docker训练流程.md)。手册涵盖：
 
 1. 构建并验收 PyTorch 2.5.1 / CUDA 12.4 镜像。
 2. 准备 RetinaFace 五点标注和 WIDER Face 图片。
@@ -62,7 +62,7 @@ python3 main.py --export \
   --input-size 320
 ~~~
 
-数据转换、标准评估和 ESP-PPQ 的完整步骤请按 [Docker 训练手册](SCRFD-tiny-Docker%E8%AE%AD%E7%BB%83流程.md) 执行。新训练请指定独立 save-dir，避免覆盖仓库自带基线权重。
+数据转换、标准评估和 ESP-PPQ 的完整步骤请按 [Docker 训练手册](SCRFD-tiny-Docker训练流程.md) 执行。新训练请指定独立 save-dir，避免覆盖仓库自带基线权重。
 
 ## 数据集
 
